@@ -1,0 +1,12 @@
+[Unit]
+Description=LiftShift Backup
+# Bei einem Fehler, z. B. fehlendem USB-Stick, alle 10 Minuten erneut versuchen
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart="@NODE@" --env-file-if-exists=.env backend/src/database/backupCli.ts backup
+Restart=on-failure
+RestartSec=10min

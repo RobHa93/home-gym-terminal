@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-ground: #0c0d0f;
+  --color-panel: #16181c;
+  --color-raised: #22252b;
+  --color-line: #30343c;
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a6b0;
+  --color-accent: #a3e635;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  /* Schnelles Tippen soll am Tablet nicht zoomen. */
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=LiftShift Home Gym Terminal
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart="@NODE@" --env-file-if-exists=.env backend/src/index.ts
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

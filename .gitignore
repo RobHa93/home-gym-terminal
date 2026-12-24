@@ -1,0 +1,13 @@
+node_modules
+dist
+*.log
+.env
+
+# Trainingsdaten und Backups
+data/*
+!data/.gitkeep
+
+# Editor und System
+.vscode
+.idea
+.DS_Store

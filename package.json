@@ -1,0 +1,46 @@
+{
+  "name": "liftshift-home-gym",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lokales Multi-User-Fitness-Terminal für das private Home Gym.",
+  "author": "Areeb <mohammadar336@gmail.com> (original LiftShift)",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/RobHa93/home-gym-terminal",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RobHa93/home-gym-terminal.git"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch --env-file-if-exists=.env backend/src/index.ts",
+    "start": "node --env-file-if-exists=.env backend/src/index.ts",
+    "backup": "node --env-file-if-exists=.env backend/src/database/backupCli.ts backup",
+    "restore": "node --env-file-if-exists=.env backend/src/database/backupCli.ts restore",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build && node scripts/publishSource.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "lucide-react": "^1.14.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tailwindcss": "^4.2.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.10",
+    "vitest": "^5.0.5"
+  }
+}
